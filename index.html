@@ -2,7 +2,8 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>~*~ TERRA-FORM 2000 ~*~ Terrain Modification Project Showcase ~*~</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>~*~ Terrain Modification Project Showcase ~*~</title>
 <style>
   * { box-sizing: border-box; }
 
@@ -45,7 +46,7 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    text-shadow: 2px 2px 0 #000000;
+    text-shadow: 2px 2px 0 #ffffff;
   }
 
   .banner .subtitle {
@@ -86,23 +87,11 @@
   .ticker {
     display: inline-block;
     padding-left: 100%;
-    animation: scroll-left 14s linear infinite;
+    animation: scroll-left 18s linear infinite;
   }
   @keyframes scroll-left {
     0%   { transform: translateX(0); }
     100% { transform: translateX(-100%); }
-  }
-
-  .uc-wrap {
-    text-align: center;
-    padding: 30px 10px;
-  }
-
-  .construction-bar {
-    background-image: repeating-linear-gradient(45deg, #ffff00, #ffff00 12px, #000000 12px, #000000 24px);
-    height: 26px;
-    border: 3px solid #000000;
-    margin: 14px 0;
   }
 
   .blink {
@@ -110,65 +99,102 @@
   }
   @keyframes blinker { 50% { opacity: 0; } }
 
-  .uc-title {
-    font-family: "Arial Black", sans-serif;
-    font-size: 30px;
+  /* sections */
+  .section {
+    margin: 14px 0;
+    padding: 10px 14px;
+    border: 3px ridge #c0c0c0;
+    background: #000020;
+  }
+
+  .section h2 {
+    font-family: "Impact", "Arial Black", sans-serif;
+    font-size: 24px;
+    letter-spacing: 1px;
     color: #ffff00;
     text-shadow: 2px 2px 0 #ff0000;
-    margin: 10px 0;
+    margin: 0 0 10px 0;
   }
 
-  .uc-icon {
-    font-size: 60px;
-    margin: 10px 0;
+  .section h3 {
+    color: #00ffff;
+    font-size: 16px;
+    margin: 14px 0 6px 0;
+    text-decoration: underline;
   }
 
-  .uc-message {
+  .section p, .section li {
     color: #ccffcc;
-    font-size: 14px;
-    max-width: 500px;
-    margin: 12px auto;
     line-height: 1.6;
   }
 
-  .uc-message a { color: #00ffff; }
-  .uc-message a:visited { color: #ff00ff; }
+  .section ul, .section ol { padding-left: 24px; }
 
-  .uc-gif-placeholder {
-    display: inline-block;
-    border: 3px inset #808080;
-    background: repeating-linear-gradient(45deg, #ffcc00, #ffcc00 10px, #333333 10px, #333333 20px);
-    color: #000000;
+  .section a { color: #00ffff; }
+  .section a:visited { color: #ff00ff; }
+
+  .hl { color: #ffff00; font-weight: bold; }
+  .animated { color: #ff66ff; font-weight: bold; }
+
+  /* team */
+  .team {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+  .member {
+    flex: 1 1 200px;
+    max-width: 240px;
+    text-align: center;
+    border: 3px outset #c0c0c0;
+    background: #000040;
+    padding: 12px 8px;
+  }
+  .member .name {
+    color: #ffff00;
     font-weight: bold;
-    font-size: 11px;
-    padding: 12px 20px;
-    margin: 10px 0;
+    font-size: 16px;
   }
 
-  .footer {
-    text-align: center;
-    font-size: 11px;
-    color: #999999;
-    margin-top: 16px;
-    padding-top: 8px;
-    border-top: 1px dashed #00ff00;
-  }
-  .footer .stamp {
-    display: inline-block;
-    width: 60px;
-    height: 20px;
-    background: #444;
-    color: #fff;
-    font-size: 9px;
-    line-height: 20px;
-    vertical-align: middle;
-  }
+  .member .role { color: #ccffcc; font-size: 12px; margin-top: 4px; }
 
-  .webmaster-sig {
-    font-family: "Courier New", monospace;
-    color: #00ffff;
+  /* video */
+  .video-frame {
+    border: 4px ridge #c0c0c0;
+    background: #000000;
+    padding: 6px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .video-ratio {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+  }
+  .video-ratio iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 2px solid #00ff00;
+  }
+  .caption {
     text-align: center;
+    font-size: 12px;
+    color: #ffff00;
     margin-top: 6px;
+  }
+
+
+  .todo {
+    color: #ff9900;
+    font-style: italic;
+  }
+
+  @media (max-width: 600px) {
+    .banner h1 { font-size: 28px; }
+    .section h2 { font-size: 20px; }
+    .io-arrow { transform: rotate(90deg); }
   }
 </style>
 </head>
@@ -177,31 +203,106 @@
 <div class="page">
 <div class="inner">
 
+  <!-- BANNER -->
   <div class="banner">
-    <p class="rainbow">
-      <span>W</span><span>E</span><span>L</span><span>C</span><span>O</span><span>M</span><span>E</span>
-      &nbsp;<span>T</span><span>O</span>&nbsp;<span>T</span><span>H</span><span>E</span>
-    </p>
-    <h1>TERRA-FORM 2000</h1>
-    <div class="subtitle">:: Terrain Modification Project Showcase ::</div>
+    <h1>TERRAIN MODIFICATION WITH DUAL CONTOURING</h1>
+    <div class="subtitle">:: Dual Contouring for Terrain Modification ::</div>
     <div class="subtitle" style="font-size:12px; color:#00ffff;">By Jack Werremeyer, Kenan Ahn, Tyler Ronnenberg</div>
   </div>
 
   <hr class="bar">
 
   <div class="ticker-wrap">
-    <span class="ticker">*** This site is currently under construction *** Please check back soon *** </span>
+    <span class="ticker">*** Welcome to TERRA-FORM 2000 *** Watch the demo video below *** Thanks for visiting our site *** </span>
   </div>
 
-  <div class="uc-wrap">
-    <div class="uc-icon">&#128679;</div>
-    <div class="construction-bar"></div>
-    <div class="uc-title"><span class="blink">UNDER CONSTRUCTION</span></div>
-    <div class="uc-gif-placeholder">[ CODERS AT WORK ]</div>
-    <div class="construction-bar"></div>
+  <!-- TEAM -->
+  <div class="section" id="team">
+    <h2>&gt;&gt; MEET THE TEAM</h2>
+    <div class="team">
+      <div class="member"><div class="name">Jack Werremeyer</div><div class="role">UI and user experience</div></div>
+      <div class="member"><div class="name">Kenan Ahn</div><div class="role">Dual contouring, characters and game features</div></div>
+      <div class="member"><div class="name">Tyler Ronnenberg</div><div class="role">Dual contouring, optimization and real-time updates</div></div>
+    </div>
+  </div>
+
+  <!-- VIDEO -->
+  <div class="section" id="demo">
+    <h2>&gt;&gt; PROJECT DEMO VIDEO</h2>
+    <div class="video-frame">
+      <div class="video-ratio">
+        <iframe
+          src="https://www.youtube.com/embed/4OKp64XwlJA"
+          title="TERRA-FORM 2000 demo video"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="background">
+    <h2>&gt;&gt; 1. BACKGROUND</h2>
+    <p>
+      Our project lets users sculpt 3D terrain in real time using dual contouring, an algorithm
+      that turns a mathematical description of a surface into a mesh. We built it as a tool for
+      tabletop role-playing games like Dungeons &amp; Dragons, as a dynamic 3D alternative to a
+      physical map and miniatures.
+    </p>
+  </div>
+
+  <div class="section" id="io">
+    <h2>&gt;&gt; 2. INPUTS &amp; OUTPUTS</h2>
+    <ul>
+      <li><b>Input:</b> a starting shape, a brush, union or difference, and a click position.</li>
+      <li><b>Output:</b> an updated 3D terrain mesh in Unity. Your additionally able to place characters on the mesh or continue to sculpt it.</li>
+    </ul>
+  </div>
+
+  <div class="section" id="needs">
+    <h2>&gt;&gt; 3. NEEDS OF THE PROBLEM DOMAIN</h2>
+    <p>
+      An optimal solution is not required. The surface only needs to look right and update in real
+      time.
+    </p>
+  </div>
+
+  <div class="section" id="related">
+    <h2>&gt;&gt; 4. RELATED PROJECTS</h2>
+    <ul>
+      <li>Aiden Snook's dual contouring building game, which inspired this project <a href="https://people.rit.edu/ars7854/CS716/final/">iquilezles.org</a></li>
+      <li>Boris the Brave's blog posts and demo code on dual contouring<a href="https://www.boristhebrave.com/2018/04/15/dual-contouring-tutorial/">iquilezles.org</a></li>
+      <li>Inigo Quilez's SDF collection at <a href="https://iquilezles.org">iquilezles.org</a></li>
+    </ul>
+
+  </div>
+
+  <div class="section" id="algorithm">
+    <h2>&gt;&gt; 5. OUR ALGORITHM &amp; EXAMPLE RESULTS</h2>
+    <ul>
+      <li>Sample a signed distance function on a voxel grid</li>
+      <li>Find grid edges where the sign changes</li>
+      <li>Place one vertex per cell using a quadratic error function</li>
+      <li>Connect neighboring vertices into a mesh</li>
+      <li>On each brush click, only update the mesh near the brush</li>
+    </ul>
+  </div>
+
+  <div class="section" id="complexity">
+    <h2>&gt;&gt; 6. COMPLEXITY ANALYSIS</h2>
+  </div>
+
+  <div class="section" id="goal">
+    <h2>&gt;&gt; 7. GOAL</h2>
+    <p>
+      Give TTRPG players a 3D map they can reshape during play, such as digging caves or leaving
+      craters, with characters that move across it.
+    </p>
   </div>
 
   <hr class="bar">
+
 
 
 </div>
