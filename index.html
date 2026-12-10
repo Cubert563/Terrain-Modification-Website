@@ -256,7 +256,7 @@
     <h2>&gt;&gt; 2. INPUTS &amp; OUTPUTS</h2>
     <ul>
       <li><b>Input:</b> a starting shape, a brush, union or difference, and a click position.</li>
-      <li><b>Output:</b> an updated 3D terrain mesh in Unity. Your additionally able to place characters on the mesh or continue to sculpt it.</li>
+      <li><b>Output:</b> an updated 3D terrain mesh in Unity. You're additionally able to place characters on the mesh or continue to sculpt it.</li>
     </ul>
   </div>
 
@@ -274,6 +274,7 @@
       <li>Aiden Snook's dual contouring building game, which inspired this project <a href="https://people.rit.edu/ars7854/CS716/final/">people.rit.edu</a></li>
       <li>Boris the Brave's blog posts and demo code on dual contouring <a href="https://www.boristhebrave.com/2018/04/15/dual-contouring-tutorial/">boristhebrave.com</a></li>
       <li>Inigo Quilez's SDF collection at <a href="https://iquilezles.org">iquilezles.org</a></li>
+      <li>Nick's Voxel Blog with QEF and primitive SDF functions <a href="https://ngildea.blogspot.com/">ngildea.blogspot.com/</a></li>
     </ul>
 
   </div>
@@ -281,11 +282,15 @@
   <div class="section" id="algorithm">
     <h2>&gt;&gt; 5. OUR ALGORITHM &amp; EXAMPLE RESULTS</h2>
     <ul>
+      <li>On click,</li>
+      <li>Limit the mesh modification to an area near the brush</li>
+      <li>Determine the relationship between the canvas and brush SDFs according to the currently selected CSG operation</li>
+      <li>Use the effective combined SDF for the dual contouring:</li>
       <li>Sample a signed distance function on a voxel grid</li>
       <li>Find grid edges where the sign changes</li>
       <li>Place one vertex per cell using a quadratic error function</li>
       <li>Connect neighboring vertices into a mesh</li>
-      <li>On each brush click, only update the mesh near the brush</li>
+      <li>Update all necessary data structures</li>
     </ul>
   </div>
 
