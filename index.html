@@ -185,6 +185,22 @@
     margin-top: 6px;
   }
 
+  /* example images */
+  .example-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .example-gallery figure {
+    margin: 0;
+  }
+  .example-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 4px ridge #c0c0c0;
+  }
+
 
   .todo {
     color: #ff9900;
@@ -195,6 +211,7 @@
     .banner h1 { font-size: 28px; }
     .section h2 { font-size: 20px; }
     .io-arrow { transform: rotate(90deg); }
+    .example-gallery { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -319,6 +336,16 @@
 
   <div class="section" id="example">
     <h2>&gt;&gt; 7. EXAMPLE RESULTS</h2>
+    <div class="example-gallery">
+      <figure>
+        <img src="image.png" alt="Dual contouring editor with a gray terrain and characters">
+        <figcaption class="caption">Cave terrain editing example</figcaption>
+      </figure>
+      <figure>
+        <img src="image2.png" alt="Dual contouring editor with a brown terrain and characters">
+        <figcaption class="caption">Sphere terrain editing example</figcaption>
+      </figure>
+    </div>
   </div>
 
   <div class="section" id="goal">
